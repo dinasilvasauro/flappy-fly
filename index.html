@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Flappy Fly</title>
+  <meta name="description" content="Tap to flap. Steer a cute housefly past newspapers, swatters and kitchen pipes.">
+  <meta name="theme-color" content="#0d1230">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141a3a'/%3E%3Cellipse cx='10.5' cy='15' rx='7' ry='8.5' fill='%23e3202f'/%3E%3Cellipse cx='21.5' cy='15' rx='7' ry='8.5' fill='%23e3202f'/%3E%3Ccircle cx='8.5' cy='11.5' r='2' fill='%23fff'/%3E%3Ccircle cx='19.5' cy='11.5' r='2' fill='%23fff'/%3E%3C/svg%3E">
+  <!-- Cache-busting: bump both ?v= numbers on every release. The on-screen label follows game.js's. -->
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-state="start">
+  <main id="game">
+    <canvas id="canvas" aria-label="Flappy Fly game. Tap, click or press Space to flap."></canvas>
+
+    <div id="hud">
+      <div class="chip" id="honeyChip"><i class="drop"></i><span id="honeyTotal">0</span></div>
+      <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z" fill="currentColor"/>
+          <path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>
+          <path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+      </button>
+      <div id="score">0</div>
+      <div id="slow"><span>Slow time</span><i><b id="slowBar"></b></i></div>
+    </div>
+
+    <section id="startScreen" class="screen">
+      <h1 aria-label="Flappy Fly"><span class="word">Flappy</span><span class="word red">Fly</span></h1>
+      <div class="startFoot">
+        <p class="tap">Tap to flap</p>
+        <div class="chip">Best <strong id="startBest">0</strong></div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <p>Tap to keep flying</p>
+      </div>
+    </section>
+
+    <section id="overScreen" class="screen">
+      <div class="panel">
+        <h2>Game over</h2>
+        <div class="results">
+          <div id="medal">
+            <svg viewBox="0 0 80 96" aria-hidden="true">
+              <path class="ribbon" d="M20 0h16l10 34H30zM60 0H44L34 34h16z"/>
+              <circle class="rim" cx="40" cy="58" r="34"/>
+              <circle class="face" cx="40" cy="58" r="27"/>
+              <g class="emblem">
+                <ellipse cx="27" cy="50" rx="13" ry="6" transform="rotate(28 27 50)"/>
+                <ellipse cx="53" cy="50" rx="13" ry="6" transform="rotate(-28 53 50)"/>
+                <ellipse cx="40" cy="62" rx="7" ry="12"/>
+                <circle cx="35" cy="47" r="5"/><circle cx="45" cy="47" r="5"/>
+              </g>
+            </svg>
+            <span id="medalName"></span>
+          </div>
+          <dl>
+            <div><dt>Score</dt><dd id="overScore">0</dd></div>
+            <div><dt>Best <em id="newBest">New</em></dt><dd id="overBest">0</dd></div>
+            <div><dt><i class="drop"></i>Honey</dt><dd><span id="overHoney">+0</span> <small id="overTotal"></small></dd></div>
+          </dl>
+        </div>
+        <button id="restart" type="button">Fly again</button>
+        <button id="share" type="button">Share score</button>
+      </div>
+    </section>
+
+    <div id="version"></div>
+  </main>
+  <noscript>Flappy Fly needs JavaScript to run.</noscript>
+  <script src="game.js?v=2"></script>
+</body>
+</html>
